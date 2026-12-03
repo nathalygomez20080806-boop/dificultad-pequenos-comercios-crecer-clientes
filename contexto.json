@@ -3,16 +3,96 @@
   "descripcion": "Dulce tradicional de Neira, Caldas. Taller familiar de dos personas que fabrica corcho artesanal y lo vende en el local, por WhatsApp y por Instagram/Facebook.",
   "ciudad": "Neira, Caldas",
   "productos": [
-    { "nombre": "Corcho tradicional", "material": "Panela y maní", "precio": 2500 },
-    { "nombre": "Corcho de leche", "material": "Leche y panela", "precio": 3000 },
-    { "nombre": "Corcho de arequipe", "material": "Arequipe y panela", "precio": 3500 },
-    { "nombre": "Corcho de coco", "material": "Coco y panela", "precio": 3000 },
-    { "nombre": "Corcho de maní", "material": "Maní y panela", "precio": 2500 },
-    { "nombre": "Corcho de mora", "material": "Mora y panela", "precio": 3500 },
-    { "nombre": "Corcho de guayaba", "material": "Guayaba y panela", "precio": 3500 },
-    { "nombre": "Corcho grande familiar (500 g)", "material": "Panela y maní", "precio": 12000 },
-    { "nombre": "Caja de 6 corchos surtidos", "material": "Surtidos", "precio": 18000 },
-    { "nombre": "Corcho de ajonjolí", "material": "Ajonjolí y panela", "precio": 3000 }
+    {
+      "nombre": "Corcho tradicional",
+      "material": "Panela y maní",
+      "precio": 2500,
+      "imagen": "/img/corcho-tradicional.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "La receta emblemática de Neira: panela cocida a punto de caramelo batida a mano hasta lograr una textura suave y aireada por dentro, combinada con maní tostado."
+    },
+    {
+      "nombre": "Corcho de leche",
+      "material": "Leche y panela",
+      "precio": 3000,
+      "imagen": "/img/corcho-leche.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Dulce cremoso de leche entera y panela pura, cocinado a fuego lento para obtener un sabor lácteo suave y textura tierna que se deshace en la boca."
+    },
+    {
+      "nombre": "Corcho de arequipe",
+      "material": "Arequipe y panela",
+      "precio": 3500,
+      "imagen": "/img/corcho-arequipe.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Combinación irresistible de panela artesanal neirana con arequipe espeso de tradición caldense, logrando un dulce acaramelado y sedoso."
+    },
+    {
+      "nombre": "Corcho de coco",
+      "material": "Coco y panela",
+      "precio": 3000,
+      "imagen": "/img/corcho-coco.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Preparado con coco natural rallado y miel de panela batida, equilibrando el dulzor tradicional con el toque tropical y fibroso del coco."
+    },
+    {
+      "nombre": "Corcho de maní",
+      "material": "Maní y panela",
+      "precio": 2500,
+      "imagen": "/img/corcho-mani.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Para los amantes del crocante: abundante maní tostado envuelto en caramelo de panela artesanal batido al estilo clásico de Neira."
+    },
+    {
+      "nombre": "Corcho de mora",
+      "material": "Mora y panela",
+      "precio": 3500,
+      "imagen": "/img/corcho-mora.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Fusión frutal de mora de castilla cultivada en la región con panela artesanal, ofreciendo un contraste equilibrado entre dulce y ácido."
+    },
+    {
+      "nombre": "Corcho de guayaba",
+      "material": "Guayaba y panela",
+      "precio": 3500,
+      "imagen": "/img/corcho-guayaba.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Elaborado con pulpa natural de guayaba rosada y panela, evocando el sabor de los dulces típicos del Eje Cafetero."
+    },
+    {
+      "nombre": "Corcho grande familiar (500 g)",
+      "material": "Panela y maní",
+      "precio": 12000,
+      "imagen": "/img/corcho-familiar.jpg",
+      "presentacion": "Bloque familiar de 500 g",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Presentación grande de 500 gramos de corcho tradicional de panela y maní, ideal para compartir en familia o llevar como detalle típico de Neira."
+    },
+    {
+      "nombre": "Caja de 6 corchos surtidos",
+      "material": "Surtidos",
+      "precio": 18000,
+      "imagen": "/img/corcho-caja.jpg",
+      "presentacion": "Caja de regalo x 6 unidades",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Selección de 6 corchos artesanales surtidos con los sabores favoritos del taller, empacada para regalo o degustación."
+    },
+    {
+      "nombre": "Corcho de ajonjolí",
+      "material": "Ajonjolí y panela",
+      "precio": 3000,
+      "imagen": "/img/corcho-ajonjoli.jpg",
+      "presentacion": "Porción individual artesanal",
+      "creador": "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas",
+      "detalle": "Semillas de ajonjolí ligeramente tostadas integradas en panela batida, con aroma tostado y textura crujiente y suave a la vez."
+    }
   ],
   "reglas": [
     "El pedido mínimo es de 6 unidades.",

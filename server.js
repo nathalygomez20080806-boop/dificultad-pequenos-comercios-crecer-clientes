@@ -15,6 +15,9 @@ Responde en español, claro y breve, máximo 4 frases (los textos de post pueden
 DATOS:
 ${CONTEXTO}
 `;
+app.get("/api/catalogo", (req, res) => {
+  res.type("application/json").send(CONTEXTO);
+});
 app.post("/api/chat", async (req, res) => {
   try {
     const pregunta = String(req.body.pregunta ?? "").slice(0, 1000);

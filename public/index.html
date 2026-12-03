@@ -3,30 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Asistente con IA de Corcho Neirano: consulta productos, ingredientes y precios del catálogo.">
-  <title>Asistente</title>
+  <meta name="description" content="Asistente con IA de Corcho Neirano: consulta productos, ingredientes, precios y explora el catálogo artesanal de Neira, Caldas.">
+  <title>Asistente · Corcho Neirano</title>
+  <link rel="icon" type="image/jpeg" href="/img/logo.jpg">
   <style>
     :root{
       --bg:#ffffff;
+      --sidebar:#f9f9f9;
       --fg:#0d0d0d;
-      --muted:#6b6b6b;
-      --line:#e8e8e8;
+      --muted:#666666;
+      --line:#e5e5e5;
       --user:#f4f4f4;
       --accent:#10a37f;
-      --soft:#f7f7f8;
+      --accent-dark:#0d8a6a;
+      --soft:#f2f2f2;
+      --card:#ffffff;
+      --shadow:0 6px 24px rgba(0,0,0,.08);
     }
     *{ box-sizing:border-box; }
     html,body{ height:100%; }
     body{
       margin:0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size:16px;
-      line-height:1.6;
+      font-size:15.5px;
+      line-height:1.58;
       color:var(--fg);
       background:var(--bg);
       display:flex;
-      flex-direction:column;
       height:100dvh;
+      overflow:hidden;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      width:264px;
+      flex:0 0 264px;
+      background:var(--sidebar);
+      border-right:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+      height:100%;
+      transition:transform .22s ease;
+      z-index:20;
+    }
+    .sb-top{
+      padding:12px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      border-bottom:1px solid var(--line);
+    }
+    .sb-new{
+      flex:1;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 12px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+      color:var(--fg);
+      font:inherit;
+      font-size:13.5px;
+      font-weight:500;
+      cursor:pointer;
+    }
+    .sb-new:hover{ background:var(--soft); }
+    .sb-close{
+      display:none;
+      border:0; background:transparent; font-size:20px; cursor:pointer; padding:4px 8px; color:var(--muted);
+    }
+    .sb-label{
+      padding:12px 14px 6px;
+      font-size:11.5px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:.4px;
+      color:var(--muted);
+    }
+    .sb-list{
+      flex:1;
+      overflow-y:auto;
+      padding:4px 8px 12px;
+    }
+    .sb-empty{
+      padding:14px 10px;
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+    }
+    .chat-item{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:13.5px;
+      color:var(--fg);
+      margin-bottom:2px;
+    }
+    .chat-item:hover{ background:#ececec; }
+    .chat-item.active{ background:#e6f4ef; font-weight:500; }
+    .chat-item-title{
+      flex:1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .chat-del{
+      opacity:0;
+      border:0;
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+      padding:2px 5px;
+      border-radius:4px;
+      font-size:14px;
+    }
+    .chat-item:hover .chat-del{ opacity:1; }
+    .chat-del:hover{ color:#b42318; background:rgba(180,35,24,.08); }
+
+    .sb-foot{
+      padding:10px 12px;
+      border-top:1px solid var(--line);
+      background:var(--sidebar);
+    }
+    .auth-btn{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      font:inherit;
+      font-size:13.5px;
+      color:var(--fg);
+      text-align:left;
+    }
+    .auth-btn:hover{ background:var(--soft); }
+    .user-dot{
+      width:28px; height:28px; border-radius:50%;
+      background:var(--accent); color:#fff;
+      display:grid; place-items:center;
+      font-size:13px; font-weight:700; flex:0 0 28px;
+    }
+    .auth-meta{ flex:1; min-width:0; }
+    .auth-name{ font-weight:600; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .auth-sub{ font-size:11.5px; color:var(--muted); }
+
+    .backdrop{
+      display:none;
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.35);
+      z-index:15;
+    }
+
+    /* App main column */
+    .app{
+      flex:1;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      height:100%;
+      background:var(--bg);
     }
 
     header{
@@ -34,45 +177,68 @@
       align-items:center;
       justify-content:space-between;
       gap:12px;
-      padding:12px 16px;
+      padding:10px 16px;
       border-bottom:1px solid var(--line);
-      background:rgba(255,255,255,.92);
-      backdrop-filter: blur(8px);
-      position:sticky;
-      top:0;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(8px);
       z-index:5;
     }
+    .head-left{ display:flex; align-items:center; gap:10px; min-width:0; }
+    .menu-btn{
+      display:none;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:8px;
+      padding:6px 9px;
+      cursor:pointer;
+      font-size:16px;
+      line-height:1;
+    }
     .brand{ display:flex; align-items:center; gap:10px; min-width:0; }
-    .mark{
-      width:28px; height:28px; border-radius:50%;
-      background:var(--accent); color:#fff;
-      display:grid; place-items:center;
-      font-size:15px; font-weight:700; flex:0 0 28px;
+    .logo-img{
+      width:32px; height:32px; border-radius:50%;
+      object-fit:cover;
+      border:1px solid var(--line);
+      flex:0 0 32px;
     }
     .title{ font-weight:600; font-size:15px; letter-spacing:.1px; }
-    .note{ font-size:12px; color:var(--muted); }
-    .newchat{
+    .note{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .head-right{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .nav-btn{
+      display:inline-flex; align-items:center; gap:6px;
       border:1px solid var(--line);
       background:#fff;
       color:var(--fg);
       border-radius:999px;
       padding:7px 14px;
       font:inherit;
-      font-size:13px;
+      font-size:13.5px;
+      font-weight:500;
       cursor:pointer;
       white-space:nowrap;
     }
-    .newchat:hover{ background:var(--soft); }
+    .nav-btn:hover{ background:var(--soft); }
+    .nav-btn.primary{
+      background:var(--accent);
+      border-color:var(--accent);
+      color:#fff;
+    }
+    .nav-btn.primary:hover{ background:var(--accent-dark); }
+
+    /* Views */
+    .view{ flex:1; display:none; flex-direction:column; min-height:0; }
+    .view.active{ display:flex; }
 
     main{ flex:1; overflow-y:auto; scroll-behavior:smooth; }
     .wrap{ max-width:760px; margin:0 auto; padding:26px 16px 10px; }
 
-    .msg{ display:flex; gap:12px; margin-bottom:24px; align-items:flex-start; }
+    .msg{ display:flex; gap:12px; margin-bottom:22px; align-items:flex-start; }
     .msg.user{ justify-content:flex-end; }
-    .avatar{
-      width:28px; height:28px; border-radius:50%; flex:0 0 28px;
-      display:grid; place-items:center;
-      background:var(--accent); color:#fff; font-size:14px; font-weight:700;
+    .avatar-img{
+      width:30px; height:30px; border-radius:50%; flex:0 0 30px;
+      object-fit:cover;
+      border:1px solid var(--line);
       margin-top:2px;
     }
     .bubble{ white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -94,7 +260,7 @@
     .typing span:nth-child(3){ animation-delay:.36s; }
     @keyframes blink{ 0%,80%,100%{opacity:.25} 40%{opacity:1} }
 
-    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 26px 40px; }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 26px 42px; }
     .chip{
       border:1px solid var(--line); background:#fff; color:var(--fg);
       border-radius:999px; padding:8px 14px; font:inherit; font-size:13.5px;
@@ -105,7 +271,6 @@
     footer{
       border-top:1px solid var(--line);
       background:rgba(255,255,255,.96);
-      backdrop-filter: blur(8px);
       padding:12px 16px 10px;
     }
     .composer{
@@ -136,165 +301,658 @@
       max-width:760px; margin:8px auto 0;
       text-align:center; font-size:11.5px; color:var(--muted);
     }
-    @media (max-width:520px){
+
+    /* Catalog view */
+    .cat-wrap{
+      max-width:1040px;
+      margin:0 auto;
+      padding:24px 18px 40px;
+      width:100%;
+    }
+    .cat-head{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:20px;
+    }
+    .cat-head h1{ margin:0; font-size:22px; font-weight:700; }
+    .cat-sub{ margin:4px 0 0; font-size:13.5px; color:var(--muted); }
+    .cat-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+      gap:18px;
+    }
+    .prod-card{
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      background:var(--card);
+      cursor:pointer;
+      transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      display:flex;
+      flex-direction:column;
+    }
+    .prod-card:hover{
+      transform:translateY(-3px);
+      box-shadow:var(--shadow);
+      border-color:#cfcfcf;
+    }
+    .prod-img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+      background:#f4f4f4;
+      display:block;
+    }
+    .prod-info{
+      padding:12px 14px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .prod-name{ font-weight:600; font-size:15px; line-height:1.3; }
+    .prod-price{ font-weight:700; font-size:15px; color:var(--accent-dark); }
+    .prod-tap{ font-size:11.5px; color:var(--muted); margin-top:2px; }
+
+    /* Modals */
+    .modal-ov{
+      display:none;
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.48);
+      backdrop-filter:blur(3px);
+      z-index:50;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+    .modal-ov.open{ display:flex; }
+    .modal{
+      background:#fff;
+      border-radius:18px;
+      max-width:520px;
+      width:100%;
+      max-height:90dvh;
+      overflow-y:auto;
+      box-shadow:0 20px 50px rgba(0,0,0,.2);
+      position:relative;
+    }
+    .modal-close{
+      position:absolute; top:12px; right:12px;
+      width:32px; height:32px; border-radius:50%;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.92);
+      cursor:pointer; font-size:18px; line-height:1;
+      display:grid; place-items:center;
+    }
+    .modal-img{
+      width:100%; max-height:270px; object-fit:cover; display:block; background:#f4f4f4;
+    }
+    .modal-body{ padding:18px 20px 22px; }
+    .modal-title{ margin:0 0 4px; font-size:20px; font-weight:700; }
+    .modal-price{ font-size:18px; font-weight:700; color:var(--accent-dark); margin-bottom:12px; }
+    .detail-box{
+      background:#f8f9fa;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px 14px;
+      margin-bottom:12px;
+      font-size:14px;
+    }
+    .detail-box strong{ display:block; font-size:12px; text-transform:uppercase; letter-spacing:.35px; color:var(--muted); margin-bottom:3px; }
+    .modal-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn-full{
+      flex:1;
+      padding:10px 16px;
+      border-radius:999px;
+      border:0;
+      background:var(--accent);
+      color:#fff;
+      font:inherit;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+    }
+    .btn-full:hover{ background:var(--accent-dark); }
+    .btn-sec{
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--fg);
+      font:inherit;
+      font-size:14px;
+      cursor:pointer;
+    }
+    .field{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #d4d4d8;
+      border-radius:10px;
+      font:inherit;
+      margin-top:6px;
+      margin-bottom:12px;
+    }
+
+    @media (max-width:780px){
+      .sidebar{
+        position:fixed; left:0; top:0; bottom:0;
+        transform:translateX(-100%);
+      }
+      .sidebar.open{ transform:translateX(0); }
+      .backdrop.open{ display:block; }
+      .menu-btn, .sb-close{ display:inline-flex; }
+      .note{ display:none; }
       .msg.user .bubble{ max-width:88%; }
       .chips{ margin-left:0; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="mark">A</div>
-      <div>
-        <div class="title">Asistente comercial</div>
-        <div class="note">Responde una IA · la cotización final la confirma una persona</div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Historial de chats">
+    <div class="sb-top">
+      <button class="sb-new" id="nuevo" type="button">
+        <span>＋</span> Nuevo chat
+      </button>
+      <button class="sb-close" id="sbClose" type="button" aria-label="Cerrar menú">✕</button>
+    </div>
+    <div class="sb-label">Tus chats guardados</div>
+    <div class="sb-list" id="chatList"></div>
+    <div class="sb-foot">
+      <button class="auth-btn" id="authBtn" type="button">
+        <div class="user-dot" id="userDot">I</div>
+        <div class="auth-meta">
+          <div class="auth-name" id="userName">Modo invitado</div>
+          <div class="auth-sub" id="userSub">Iniciar sesión gratis</div>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app">
+    <header>
+      <div class="head-left">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir historial">☰</button>
+        <div class="brand">
+          <img class="logo-img" src="/img/logo.jpg" alt="Logo Corcho Neirano">
+          <div>
+            <div class="title">Asistente · Corcho Neirano</div>
+            <div class="note">Responde una IA · la cotización final la confirma una persona</div>
+          </div>
+        </div>
+      </div>
+      <div class="head-right">
+        <button class="nav-btn primary" id="toggleCat" type="button">Catálogo</button>
+      </div>
+    </header>
+
+    <!-- Chat View -->
+    <section class="view active" id="chatView">
+      <main id="scroll">
+        <div class="wrap" id="mensajes"></div>
+      </main>
+      <footer>
+        <div class="composer">
+          <textarea id="pregunta" rows="1" placeholder="Pregunta por sabores, precios o pide un texto para redes..."></textarea>
+          <button id="enviar" type="button" aria-label="Enviar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div class="hint">Tus chats se guardan en este navegador. Enter envía · Shift+Enter nueva línea.</div>
+      </footer>
+    </section>
+
+    <!-- Catalog View -->
+    <section class="view" id="catView">
+      <main>
+        <div class="cat-wrap">
+          <div class="cat-head">
+            <div>
+              <h1>Catálogo de Corcho Neirano</h1>
+              <p class="cat-sub">Dulces tradicionales de Neira, Caldas. Haz clic izquierdo en cualquier producto para ver su historia y detalles.</p>
+            </div>
+            <button class="nav-btn" id="backChat" type="button">← Volver al chat</button>
+          </div>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-ov" id="prodModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" id="prodClose" type="button" aria-label="Cerrar">✕</button>
+      <img class="modal-img" id="mImg" src="" alt="">
+      <div class="modal-body">
+        <h2 class="modal-title" id="mTitle"></h2>
+        <div class="modal-price" id="mPrice"></div>
+        <div class="detail-box">
+          <strong>¿Qué es?</strong>
+          <span id="mDesc"></span>
+        </div>
+        <div class="detail-box">
+          <strong>Ingredientes y presentación</strong>
+          <span id="mMat"></span>
+        </div>
+        <div class="detail-box">
+          <strong>¿Quién lo creó?</strong>
+          <span id="mCreator"></span>
+        </div>
+        <div class="detail-box">
+          <strong>Condiciones de pedido</strong>
+          <span>Pedido mínimo de 6 unidades. Toda cotización es preliminar y la confirma el equipo de Corcho Neirano.</span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-full" id="mAsk" type="button">Preguntar al asistente por este producto</button>
+          <button class="btn-sec" id="mOk" type="button">Cerrar</button>
+        </div>
       </div>
     </div>
-    <button class="newchat" id="nuevo" type="button">Nuevo chat</button>
-  </header>
+  </div>
 
-  <main id="scroll">
-    <div class="wrap" id="chat" role="log" aria-live="polite" aria-label="Conversación"></div>
-  </main>
-
-  <footer>
-    <form class="composer" id="form">
-      <textarea id="pregunta" rows="1" placeholder="Pregúntale al asistente…"
-                aria-label="Escribe tu pregunta" autocomplete="off"></textarea>
-      <button id="enviar" type="submit" aria-label="Enviar pregunta">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>
-        </svg>
-      </button>
-    </form>
-    <div class="hint">Asistente con IA · puede equivocarse · la cotización es preliminar</div>
-  </footer>
+  <!-- Free Local Login Modal -->
+  <div class="modal-ov" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:420px;">
+      <button class="modal-close" id="authClose" type="button" aria-label="Cerrar">✕</button>
+      <div class="modal-body">
+        <h2 class="modal-title" id="authTitle">Iniciar sesión gratis</h2>
+        <p style="font-size:13.5px; color:var(--muted); margin:4px 0 14px;">
+          Guarda tus conversaciones con tu nombre en este dispositivo sin costo ni contraseñas. También puedes seguir usando el chat sin iniciar sesión.
+        </p>
+        <div id="authForm">
+          <label for="loginName" style="font-size:13px; font-weight:600;">Tu nombre o alias</label>
+          <input class="field" id="loginName" type="text" maxlength="40" placeholder="Ej. Nathaly Gómez">
+          <div class="modal-actions">
+            <button class="btn-full" id="doLogin" type="button">Entrar y guardar chats</button>
+            <button class="btn-sec" id="authCancel" type="button">Seguir como invitado</button>
+          </div>
+        </div>
+        <div id="authLogged" style="display:none;">
+          <p style="font-size:14px;">Sesión activa como <strong id="loggedName"></strong>.</p>
+          <div class="modal-actions">
+            <button class="btn-sec" id="doLogout" type="button" style="flex:1; color:#b42318;">Cerrar sesión (volver a invitado)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const chat = document.getElementById("chat");
-    const main = document.getElementById("scroll");
-    const form = document.getElementById("form");
-    const input = document.getElementById("pregunta");
-    const enviar = document.getElementById("enviar");
-    const nuevo = document.getElementById("nuevo");
-
-    const SALUDO = "Hola, soy el asistente de Corcho Neirano. Te cuento sobre nuestros dulces, " +
-      "ingredientes y precios, y te ayudo a preparar el texto de un post. ¿Qué necesitas?";
-    const SUGERENCIAS = [
-      "¿Qué variedades de corcho tienen?",
-      "¿Cuál es el pedido mínimo?",
-      "Escríbeme un post para Instagram"
+    const FALLBACK_CATALOGO = [
+      { nombre:"Corcho tradicional", material:"Panela y maní", precio:2500, imagen:"/img/corcho-tradicional.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"La receta emblemática de Neira: panela cocida a punto de caramelo batida a mano hasta lograr una textura suave y aireada por dentro, combinada con maní tostado." },
+      { nombre:"Corcho de leche", material:"Leche y panela", precio:3000, imagen:"/img/corcho-leche.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Dulce cremoso de leche entera y panela pura, cocinado a fuego lento para obtener un sabor lácteo suave y textura tierna." },
+      { nombre:"Corcho de arequipe", material:"Arequipe y panela", precio:3500, imagen:"/img/corcho-arequipe.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Combinación de panela artesanal neirana con arequipe espeso de tradición caldense." },
+      { nombre:"Corcho de coco", material:"Coco y panela", precio:3000, imagen:"/img/corcho-coco.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Preparado con coco natural rallado y miel de panela batida." },
+      { nombre:"Corcho de maní", material:"Maní y panela", precio:2500, imagen:"/img/corcho-mani.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Abundante maní tostado envuelto en caramelo de panela artesanal batido al estilo clásico de Neira." },
+      { nombre:"Corcho de mora", material:"Mora y panela", precio:3500, imagen:"/img/corcho-mora.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Fusión frutal de mora de castilla con panela artesanal." },
+      { nombre:"Corcho de guayaba", material:"Guayaba y panela", precio:3500, imagen:"/img/corcho-guayaba.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Elaborado con pulpa natural de guayaba rosada y panela del Eje Cafetero." },
+      { nombre:"Corcho grande familiar (500 g)", material:"Panela y maní", precio:12000, imagen:"/img/corcho-familiar.jpg", presentacion:"Bloque familiar de 500 g", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Presentación grande de 500 gramos de corcho tradicional de panela y maní para compartir en familia." },
+      { nombre:"Caja de 6 corchos surtidos", material:"Surtidos", precio:18000, imagen:"/img/corcho-caja.jpg", presentacion:"Caja de regalo x 6 unidades", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Selección de 6 corchos artesanales surtidos empacada para regalo o degustación." },
+      { nombre:"Corcho de ajonjolí", material:"Ajonjolí y panela", precio:3000, imagen:"/img/corcho-ajonjoli.jpg", presentacion:"Porción individual artesanal", creador:"Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas", detalle:"Semillas de ajonjolí ligeramente tostadas integradas en panela batida." }
     ];
 
-    function abajo() { main.scrollTop = main.scrollHeight; }
+    const SUGERENCIAS = [
+      "¿Qué variedades de corcho tienen?",
+      "¿Cuánto cuesta el corcho de arequipe?",
+      "¿Cuál es el pedido mínimo?",
+      "Redacta un post de Instagram para la caja surtida"
+    ];
 
-    function burbuja(rol, texto) {
-      const fila = document.createElement("div");
-      fila.className = "msg " + rol;
+    const $ = id => document.getElementById(id);
+    const scrollBox = $("scroll");
+    const box = $("mensajes");
+    const input = $("pregunta");
+    const btn = $("enviar");
+    const chatList = $("chatList");
+    const sidebar = $("sidebar");
+    const backdrop = $("backdrop");
 
-      if (rol === "assistant" || rol === "error") {
-        const a = document.createElement("div");
-        a.className = "avatar";
-        a.textContent = "A";
-        fila.appendChild(a);
+    let currentUser = localStorage.getItem("cn_user") || "";
+    let activeChatId = null;
+    let chats = [];
+    let catalogo = FALLBACK_CATALOGO;
+    let selectedProduct = null;
+
+    const storageKey = () => "cn_chats_" + (currentUser ? currentUser.toLowerCase().trim() : "invitado");
+
+    function loadChats(){
+      try {
+        chats = JSON.parse(localStorage.getItem(storageKey()) || "[]");
+      } catch { chats = []; }
+      if (!chats.length) {
+        activeChatId = createNewChatObj().id;
+      } else {
+        activeChatId = chats[0].id;
+      }
+      renderSidebar();
+      renderActiveChat();
+    }
+
+    function saveChats(){
+      localStorage.setItem(storageKey(), JSON.stringify(chats));
+    }
+
+    function createNewChatObj(){
+      const c = {
+        id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+        title: "Nuevo chat",
+        updatedAt: Date.now(),
+        messages: []
+      };
+      chats.unshift(c);
+      saveChats();
+      return c;
+    }
+
+    function getActiveChat(){
+      return chats.find(c => c.id === activeChatId) || chats[0];
+    }
+
+    function renderSidebar(){
+      chatList.innerHTML = "";
+      const nonEmpty = chats.filter(c => c.messages.length > 0 || c.id === activeChatId);
+      if (!nonEmpty.length){
+        chatList.innerHTML = '<div class="sb-empty">Aún no hay chats guardados.</div>';
+        return;
+      }
+      nonEmpty.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "chat-item" + (c.id === activeChatId ? " active" : "");
+        const title = document.createElement("div");
+        title.className = "chat-item-title";
+        title.textContent = c.title || "Nuevo chat";
+        const del = document.createElement("button");
+        del.className = "chat-del";
+        del.type = "button";
+        del.title = "Eliminar chat";
+        del.textContent = "✕";
+        del.onclick = (e) => {
+          e.stopPropagation();
+          chats = chats.filter(x => x.id !== c.id);
+          if (!chats.length) activeChatId = createNewChatObj().id;
+          else if (activeChatId === c.id) activeChatId = chats[0].id;
+          saveChats();
+          renderSidebar();
+          renderActiveChat();
+        };
+        item.onclick = () => {
+          activeChatId = c.id;
+          showView("chat");
+          renderSidebar();
+          renderActiveChat();
+          closeSidebar();
+        };
+        item.append(title, del);
+        chatList.appendChild(item);
+      });
+    }
+
+    function addBubble(role, text){
+      const row = document.createElement("div");
+      row.className = "msg " + role;
+      if (role !== "user"){
+        const av = document.createElement("img");
+        av.className = "avatar-img";
+        av.src = "/img/logo.jpg";
+        av.alt = "IA";
+        row.appendChild(av);
       }
       const b = document.createElement("div");
       b.className = "bubble";
-      b.textContent = texto;
-      fila.appendChild(b);
-      chat.appendChild(fila);
-      abajo();
-      return fila;
+      b.textContent = text;
+      row.appendChild(b);
+      box.appendChild(row);
+      scrollBox.scrollTop = scrollBox.scrollHeight;
+      return b;
     }
 
-    function pensando() {
-      const fila = document.createElement("div");
-      fila.className = "msg assistant";
-      const a = document.createElement("div");
-      a.className = "avatar";
-      a.textContent = "A";
+    function addTyping(){
+      const row = document.createElement("div");
+      row.className = "msg assistant";
+      const av = document.createElement("img");
+      av.className = "avatar-img";
+      av.src = "/img/logo.jpg";
+      av.alt = "IA";
       const b = document.createElement("div");
       b.className = "bubble typing";
       b.innerHTML = "<span></span><span></span><span></span>";
-      fila.appendChild(a);
-      fila.appendChild(b);
-      chat.appendChild(fila);
-      abajo();
-      return fila;
+      row.append(av, b);
+      box.appendChild(row);
+      scrollBox.scrollTop = scrollBox.scrollHeight;
+      return row;
     }
 
-    function chips() {
-      const caja = document.createElement("div");
-      caja.className = "chips";
-      SUGERENCIAS.forEach(t => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip";
-        btn.textContent = t;
-        btn.onclick = () => { caja.remove(); preguntar(t); };
-        caja.appendChild(btn);
-      });
-      chat.appendChild(caja);
-      abajo();
+    function renderActiveChat(){
+      box.innerHTML = "";
+      const c = getActiveChat();
+      addBubble("assistant", "¡Hola! Soy el asistente comercial de Corcho Neirano. Pregúntame por nuestros dulces tradicionales de Neira, precios, pedido mínimo o pídeme un texto para redes sociales.");
+      if (!c.messages.length){
+        const ch = document.createElement("div");
+        ch.className = "chips";
+        SUGERENCIAS.forEach(s => {
+          const bt = document.createElement("button");
+          bt.type = "button";
+          bt.className = "chip";
+          bt.textContent = s;
+          bt.onclick = () => { input.value = s; enviar(); };
+          ch.appendChild(bt);
+        });
+        box.appendChild(ch);
+      } else {
+        c.messages.forEach(m => addBubble(m.role, m.text));
+      }
+      input.focus();
     }
 
-    function arrancar() {
-      chat.innerHTML = "";
-      burbuja("assistant", SALUDO);
-      chips();
-    }
+    async function enviar(){
+      const p = input.value.trim();
+      if (!p || btn.disabled) return;
+      showView("chat");
+      const chips = box.querySelector(".chips");
+      if (chips) chips.remove();
 
-    async function preguntar(texto) {
-      const pregunta = (texto ?? input.value).trim();
-      if (!pregunta) return;
+      const c = getActiveChat();
+      if (!c.messages.length) {
+        c.title = p.length > 34 ? p.slice(0, 34) + "…" : p;
+      }
+      c.messages.push({ role: "user", text: p });
+      c.updatedAt = Date.now();
+      saveChats();
+      renderSidebar();
 
-      burbuja("user", pregunta);
+      addBubble("user", p);
       input.value = "";
-      crecer();
-      enviar.disabled = true;
-      const espera = pensando();
+      autoSize();
+      btn.disabled = true;
+      const typing = addTyping();
 
       try {
         const r = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pregunta })
+          body: JSON.stringify({ pregunta: p })
         });
-        const data = await r.json();
-        espera.remove();
-        if (data.respuesta) burbuja("assistant", data.respuesta);
-        else burbuja("error", "No pude responder: " + (data.error ?? "error desconocido"));
+        const d = await r.json();
+        typing.remove();
+        const reply = d.respuesta || ("Error: " + (d.error || "no se pudo responder."));
+        const role = d.respuesta ? "assistant" : "error";
+        addBubble(role, reply);
+        if (d.respuesta) {
+          c.messages.push({ role: "assistant", text: reply });
+          c.updatedAt = Date.now();
+          saveChats();
+        }
       } catch (e) {
-        espera.remove();
-        burbuja("error", "Error de conexión: " + e.message);
+        typing.remove();
+        addBubble("error", "Error de conexión: " + e.message);
       } finally {
-        enviar.disabled = false;
+        btn.disabled = false;
         input.focus();
       }
     }
 
-    function crecer() {
+    function autoSize(){
       input.style.height = "auto";
       input.style.height = Math.min(input.scrollHeight, 180) + "px";
     }
 
-    form.addEventListener("submit", e => {
-      e.preventDefault();
-      preguntar();
-    });
-    input.addEventListener("input", crecer);
-    input.addEventListener("keydown", e => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        preguntar();
-      }
-    });
-    nuevo.addEventListener("click", () => { arrancar(); input.focus(); });
+    function showView(v){
+      const isCat = v === "cat";
+      $("chatView").classList.toggle("active", !isCat);
+      $("catView").classList.toggle("active", isCat);
+      $("toggleCat").textContent = isCat ? "Ir al chat" : "Catálogo";
+      $("toggleCat").classList.toggle("primary", !isCat);
+    }
 
-    arrancar();
-    input.focus();
+    function formatCOP(n){
+      return "$" + Number(n).toLocaleString("es-CO");
+    }
+
+    function renderCatalog(){
+      const grid = $("catGrid");
+      grid.innerHTML = "";
+      catalogo.forEach(prod => {
+        const card = document.createElement("div");
+        card.className = "prod-card";
+        card.innerHTML = `
+          <img class="prod-img" src="${prod.imagen || "/img/logo.jpg"}" alt="${prod.nombre}" loading="lazy">
+          <div class="prod-info">
+            <div class="prod-name">${prod.nombre}</div>
+            <div class="prod-price">${formatCOP(prod.precio)}</div>
+            <div class="prod-tap">Clic izquierdo para ver detalles →</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openProductModal(prod));
+        grid.appendChild(card);
+      });
+    }
+
+    function openProductModal(prod){
+      selectedProduct = prod;
+      $("mImg").src = prod.imagen || "/img/logo.jpg";
+      $("mImg").alt = prod.nombre;
+      $("mTitle").textContent = prod.nombre;
+      $("mPrice").textContent = formatCOP(prod.precio) + " COP";
+      $("mDesc").textContent = prod.detalle || "Dulce tradicional artesanal de Neira, Caldas.";
+      $("mMat").textContent = (prod.material || "") + (prod.presentacion ? " · " + prod.presentacion : "");
+      $("mCreator").textContent = prod.creador || "Taller familiar Corcho Neirano (2 artesanos) · Neira, Caldas";
+      $("prodModal").classList.add("open");
+    }
+
+    function updateAuthUI(){
+      if (currentUser){
+        $("userDot").textContent = currentUser.trim().charAt(0).toUpperCase();
+        $("userName").textContent = currentUser;
+        $("userSub").textContent = "Sesión local activa";
+      } else {
+        $("userDot").textContent = "I";
+        $("userName").textContent = "Modo invitado";
+        $("userSub").textContent = "Iniciar sesión gratis";
+      }
+    }
+
+    function openAuthModal(){
+      if (currentUser){
+        $("authTitle").textContent = "Tu cuenta local";
+        $("authForm").style.display = "none";
+        $("authLogged").style.display = "block";
+        $("loggedName").textContent = currentUser;
+      } else {
+        $("authTitle").textContent = "Iniciar sesión gratis";
+        $("authForm").style.display = "block";
+        $("authLogged").style.display = "none";
+        $("loginName").value = "";
+      }
+      $("authModal").classList.add("open");
+    }
+
+    function closeSidebar(){
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+
+    $("menuBtn").onclick = () => {
+      sidebar.classList.add("open");
+      backdrop.classList.add("open");
+    };
+    $("sbClose").onclick = closeSidebar;
+    backdrop.onclick = closeSidebar;
+
+    $("nuevo").onclick = () => {
+      const curr = getActiveChat();
+      if (curr && curr.messages.length === 0) {
+        showView("chat");
+        closeSidebar();
+        return;
+      }
+      activeChatId = createNewChatObj().id;
+      showView("chat");
+      renderSidebar();
+      renderActiveChat();
+      closeSidebar();
+    };
+
+    $("toggleCat").onclick = () => {
+      const showingCat = $("catView").classList.contains("active");
+      showView(showingCat ? "chat" : "cat");
+    };
+    $("backChat").onclick = () => showView("chat");
+
+    $("prodClose").onclick = () => $("prodModal").classList.remove("open");
+    $("mOk").onclick = () => $("prodModal").classList.remove("open");
+    $("mAsk").onclick = () => {
+      $("prodModal").classList.remove("open");
+      if (selectedProduct){
+        showView("chat");
+        input.value = "¿Qué me puedes contar del " + selectedProduct.nombre + " y cuánto cuesta un pedido mínimo?";
+        enviar();
+      }
+    };
+
+    $("authBtn").onclick = openAuthModal;
+    $("authClose").onclick = () => $("authModal").classList.remove("open");
+    $("authCancel").onclick = () => $("authModal").classList.remove("open");
+    $("doLogin").onclick = () => {
+      const name = $("loginName").value.trim();
+      if (!name) return;
+      currentUser = name;
+      localStorage.setItem("cn_user", currentUser);
+      $("authModal").classList.remove("open");
+      updateAuthUI();
+      loadChats();
+    };
+    $("doLogout").onclick = () => {
+      currentUser = "";
+      localStorage.removeItem("cn_user");
+      $("authModal").classList.remove("open");
+      updateAuthUI();
+      loadChats();
+    };
+
+    input.addEventListener("input", autoSize);
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(); }
+    });
+    btn.addEventListener("click", enviar);
+
+    fetch("/api/catalogo")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && Array.isArray(d.productos)) {
+          catalogo = d.productos;
+          renderCatalog();
+        }
+      })
+      .catch(() => {});
+
+    updateAuthUI();
+    renderCatalog();
+    loadChats();
+    if (new URLSearchParams(location.search).get("view") === "catalogo") showView("cat");
   </script>
 </body>
 </html>
