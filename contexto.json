@@ -1,21 +1,21 @@
 {
   "negocio": "Corcho Neirano",
-  "descripcion": "Taller de artesanías en corcho en Manizales. Dos artesanos fabrican las piezas a mano y las venden por local físico, WhatsApp e Instagram/Facebook.",
-  "ciudad": "Manizales",
+  "descripcion": "Dulce tradicional de Neira, Caldas. Taller familiar de dos personas que fabrica corcho artesanal y lo vende en el local, por WhatsApp y por Instagram/Facebook.",
+  "ciudad": "Neira, Caldas",
   "productos": [
-    { "nombre": "Individual de corcho", "material": "Corcho natural", "precio": 18000 },
-    { "nombre": "Juego de 4 portavasos", "material": "Corcho natural", "precio": 25000 },
-    { "nombre": "Bandeja rectangular", "material": "Corcho y madera", "precio": 65000 },
-    { "nombre": "Lámpara de mesa", "material": "Corcho y metal", "precio": 120000 },
-    { "nombre": "Llavero artesanal", "material": "Corcho y cuero", "precio": 12000 },
-    { "nombre": "Bolso de corcho", "material": "Corcho y algodón", "precio": 95000 },
-    { "nombre": "Cuaderno forrado en corcho", "material": "Corcho natural", "precio": 35000 },
-    { "nombre": "Billetera de corcho", "material": "Corcho y cuero", "precio": 80000 },
-    { "nombre": "Combo individual + portavasos", "material": "Corcho natural", "precio": 40000 },
-    { "nombre": "Figura decorativa", "material": "Corcho natural", "precio": 30000 }
+    { "nombre": "Corcho tradicional", "material": "Panela y maní", "precio": 2500 },
+    { "nombre": "Corcho de leche", "material": "Leche y panela", "precio": 3000 },
+    { "nombre": "Corcho de arequipe", "material": "Arequipe y panela", "precio": 3500 },
+    { "nombre": "Corcho de coco", "material": "Coco y panela", "precio": 3000 },
+    { "nombre": "Corcho de maní", "material": "Maní y panela", "precio": 2500 },
+    { "nombre": "Corcho de mora", "material": "Mora y panela", "precio": 3500 },
+    { "nombre": "Corcho de guayaba", "material": "Guayaba y panela", "precio": 3500 },
+    { "nombre": "Corcho grande familiar (500 g)", "material": "Panela y maní", "precio": 12000 },
+    { "nombre": "Caja de 6 corchos surtidos", "material": "Surtidos", "precio": 18000 },
+    { "nombre": "Corcho de ajonjolí", "material": "Ajonjolí y panela", "precio": 3000 }
   ],
   "reglas": [
-    "El pedido mínimo es de 3 unidades.",
-    "Toda cotización es preliminar y la confirma el artesano."
+    "El pedido mínimo es de 6 unidades.",
+    "Toda cotización es preliminar y la confirma el equipo de Corcho Neirano."
   ]
 }
