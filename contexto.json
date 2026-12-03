@@ -1,0 +1,21 @@
+{
+  "negocio": "Corcho Neirano",
+  "descripcion": "Taller de artesanías en corcho en Manizales. Dos artesanos fabrican las piezas a mano y las venden por local físico, WhatsApp e Instagram/Facebook.",
+  "ciudad": "Manizales",
+  "productos": [
+    { "nombre": "Individual de corcho", "material": "Corcho natural", "precio": 18000 },
+    { "nombre": "Juego de 4 portavasos", "material": "Corcho natural", "precio": 25000 },
+    { "nombre": "Bandeja rectangular", "material": "Corcho y madera", "precio": 65000 },
+    { "nombre": "Lámpara de mesa", "material": "Corcho y metal", "precio": 120000 },
+    { "nombre": "Llavero artesanal", "material": "Corcho y cuero", "precio": 12000 },
+    { "nombre": "Bolso de corcho", "material": "Corcho y algodón", "precio": 95000 },
+    { "nombre": "Cuaderno forrado en corcho", "material": "Corcho natural", "precio": 35000 },
+    { "nombre": "Billetera de corcho", "material": "Corcho y cuero", "precio": 80000 },
+    { "nombre": "Combo individual + portavasos", "material": "Corcho natural", "precio": 40000 },
+    { "nombre": "Figura decorativa", "material": "Corcho natural", "precio": 30000 }
+  ],
+  "reglas": [
+    "El pedido mínimo es de 3 unidades.",
+    "Toda cotización es preliminar y la confirma el artesano."
+  ]
+}
